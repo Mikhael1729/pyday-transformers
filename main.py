@@ -65,13 +65,13 @@ def main():
 
 
 @torch.no_grad()
-def estimate_loss(model: BigramLanguageModel, datasets: Datasets, evaluation_iterations: int) -> dict[DatasetSplit, float]:
+def estimate_loss(model: BigramLanguageModel, datasets: Datasets, evaluation_iterations: int) -> dict[DatasetSplit, torch.Tensor]:
   """
   This function allows you to get what I would call a more empirically
   based measurement of the loss. It’s an average of 200 random evaluations
   of the model.
   """
-  out: dict[DatasetSplit, float] = {}
+  out: dict[DatasetSplit, torch.Tensor] = {}
   
   # Set model to evaluation mode. Done because some layers may behave
   # differently deppending on the mode
