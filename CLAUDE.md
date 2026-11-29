@@ -2,6 +2,8 @@
 
 Este documento resume lo que ya decidí sobre la charla. Úsalo como contexto mientras trabajamos sobre el código de este repositorio (`pyday-transformers`).
 
+> Calendario de preparación y progreso: ver `PLAN.md`.
+
 ## El evento
 
 - **Evento:** PyDay SDQ 2026, organizado por PythonSDQ.
