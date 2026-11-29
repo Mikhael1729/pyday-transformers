@@ -28,3 +28,11 @@ To execute the code, use:
 
 ```bash
 python main.py
+
+```
+
+Run the code without the mac going to sleep and saving the logs in a file:
+
+```bash
+caffeinate -i python -u main.py > train.log 2>&1 &
+```

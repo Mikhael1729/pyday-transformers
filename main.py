@@ -47,6 +47,10 @@ def main():
     loss.backward()
     optimizer.step()
 
+  # Save trained weights so that interpretability analysis can load them:
+  # without retraining
+  torch.save(model.state_dict(), "model.pt")
+
   # Initialize first_token as a zero representing the "\n" character with shape (b, c), 
   # where b is the batch size (1) and c is the context length (1), as it's a single letter
   first_token = torch.zeros((1, 1), dtype=torch.long, device=device)
