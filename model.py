@@ -106,6 +106,10 @@ class Head(nn.Module):
 
     self.dropout = nn.Dropout(DROPOUT)
 
+    # Creating module to attach a hook to it. I'll use this later to "debug"
+    # the probability distrubtion after the softmax layer
+    self.hook_pattern = nn.Identity()
+
   def forward(self, encoded_words: torch.Tensor):
     # batch size, context size, features length
     _, c, _ = encoded_words.shape
@@ -118,6 +122,7 @@ class Head(nn.Module):
     scores = query @ key.transpose(-2, -1) * self.head_size**-0.5 # (b, c, f) @ (b, f, c) -> (b, c, c)
     scores = scores.masked_fill(self.tril[:c, :c] == 0, float('-inf'))
     scores = F.softmax(scores, dim=-1)
+    scores = self.hook_pattern(scores) # Activating module in order to attach hook
     scores = self.dropout(scores)
 
     # Compute the relationship strenght between the given values and the scores
