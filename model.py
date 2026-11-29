@@ -149,14 +149,18 @@ class BigramLanguageModel(nn.Module):
     # the next token
     self.lm_head = nn.Linear(N_EMBEDDINGS, VOCABULARY_SIZE)
 
-  def forward(self, encoded_words: torch.Tensor, targets: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
+  def forward(self, encoded_words: torch.Tensor, targets: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor | None]:
     """
-    - encoded_words. A tensor containing the encoded input words. It's expected to be 
-      of shape(B, C), where B is the batch size and C is the context lenght
+    Inputs:
+      - encoded_words. A tensor containing the encoded input words. It's expected to be
+        of shape(B, C), where B is the batch size and C is the context lenght
 
-    - targets. A tensor containing the the next character for each of the C
-      combination of words in encoded_words. For this it's expected to be of shape
-      (B, C), same as encoded_words.
+      - targets. A tensor containing the the next character for each of the C
+        combination of words in encoded_words. For this it's expected to be of shape
+        (B, C), same as encoded_words.
+
+    Returns
+      a tuple the logits and the loss. If used for inference, loss is None
     """
     b, c = encoded_words.shape
 
@@ -195,7 +199,7 @@ class BigramLanguageModel(nn.Module):
 
     return logits, loss
 
-  def generate(self, encoded_words: torch.Tensor, max_new_tokens: list[int]):
+  def generate(self, encoded_words: torch.Tensor, max_new_tokens: int):
     for _ in range(max_new_tokens):
       # Crop encoded words to only accept a maximum of BLOCK_SIZE
       encoded_words_cropped = encoded_words[:, -BLOCK_SIZE:]
