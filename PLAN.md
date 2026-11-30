@@ -5,7 +5,7 @@ Contexto completo de la charla en `CLAUDE.md`.
 
 ## Calendario
 
-- [ ] **Sáb 28 nov** — Base de código.
+- [x] **Sáb 28 nov** — Base de código.
   - `model.py`: agregar `self.hook_pattern = nn.Identity()` en `Head.__init__` y `scores = self.hook_pattern(scores)` justo después del softmax y antes del dropout.
   - `main.py`: guardar `torch.save(model.state_dict(), "model.pt")` tras entrenar.
   - Iniciar el entrenamiento en segundo plano. Si tomaría más de ~1-1.5 h en el M2 Pro, usar Colab con GPU.
