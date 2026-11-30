@@ -29,6 +29,20 @@ def main():
   model = BigramLanguageModel()
   model.to(device)
 
+  train_model(model, datasets)
+  sample_from_model(model, data)
+
+  print("sample")
+
+
+def load_model(model: BigramLanguageModel, path: str):
+  model.load_state_dict(torch.load(path, map_location=device))
+
+  # Disable dropout. It's only needed during training
+  model.eval()
+
+
+def train_model(model: BigramLanguageModel, datasets: Datasets):
   # Train model
   optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
     
@@ -51,12 +65,14 @@ def main():
   # without retraining
   torch.save(model.state_dict(), "model.pt")
 
+
+def sample_from_model(model: BigramLanguageModel, data: Data, sample_size: int = SAMPLING_SIZE):
   # Initialize first_token as a zero representing the "\n" character with shape (b, c), 
   # where b is the batch size (1) and c is the context length (1), as it's a single letter
   first_token = torch.zeros((1, 1), dtype=torch.long, device=device)
 
   # Generate 100 other tokens starting with first_token
-  generated_tokens = model.generate(first_token, SAMPLING_SIZE)
+  generated_tokens = model.generate(first_token, sample_size)
 
   # Extract the tokens from the first and only batch and convert it into a list of integers
   generated_tokens = generated_tokens[0].tolist()
